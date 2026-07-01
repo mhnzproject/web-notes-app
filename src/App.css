@@ -1,0 +1,526 @@
+/* ==========================================================================
+   THEME PALETTES (KONTRAS)
+   ========================================================================== */
+
+/* 1. BLACK NEON THEME (DEFAULT DARK GLOW) */
+.theme-black-neon {
+  --bg-app: #090d16;
+  --bg-panel: #111827;
+  --bg-card: #1f2937;
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --accent: #a855f7;
+  --accent-secondary: #06b6d4;
+  --border-color: rgba(168, 85, 247, 0.2);
+  --btn-save: linear-gradient(135deg, #a855f7, #06b6d4);
+  --btn-save-hover: linear-gradient(135deg, #c084fc, #22d3ee);
+  --input-bg: #1f2937;
+  --input-text: #f3f4f6;
+  --shadow-search: 0 10px 30px rgba(6, 182, 212, 0.2);
+  --grid-line: rgba(255, 255, 255, 0.03);
+}
+
+/* 2. LIGHT THEME (CLEAN & BRIGHT) */
+.theme-light {
+  --bg-app: #f8fafc;
+  --bg-panel: #ffffff;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --accent: #3b82f6;
+  --accent-secondary: #10b981;
+  --border-color: #e2e8f0;
+  --btn-save: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  --btn-save-hover: linear-gradient(135deg, #2563eb, #1e40af);
+  --input-bg: #f1f5f9;
+  --input-text: #1e293b;
+  --shadow-search: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --grid-line: rgba(0, 0, 0, 0.02);
+}
+
+/* 3. LO-FI THEME (WARM & RETRO AESTHETIC) */
+.theme-lofi {
+  --bg-app: #f4ebd9;
+  --bg-panel: #eadae2;
+  --bg-card: #fffdf9;
+  --text-main: #433422;
+  --text-muted: #7d6e5d;
+  --accent: #b87d4b;
+  --accent-secondary: #8c9a86;
+  --border-color: #d7c4b7;
+  --btn-save: linear-gradient(135deg, #b87d4b, #8c9a86);
+  --btn-save-hover: linear-gradient(135deg, #a06637, #73806d);
+  --input-bg: #fdfaf4;
+  --input-text: #433422;
+  --shadow-search: 0 10px 30px rgba(67, 52, 34, 0.12);
+  --grid-line: rgba(67, 52, 34, 0.03);
+}
+
+/* 4. MATRIX THEME (PURE HACKER GREEN) */
+.theme-matrix {
+  --bg-app: #000000;
+  --bg-panel: #050505;
+  --bg-card: #0d0d0d;
+  --text-main: #33ff33;
+  --text-muted: #1bb31b;
+  --accent: #00ff00;
+  --accent-secondary: #008800;
+  --border-color: #33ff33;
+  --btn-save: linear-gradient(135deg, #005500, #00aa00);
+  --btn-save-hover: linear-gradient(135deg, #00aa00, #33ff33);
+  --input-bg: #000000;
+  --input-text: #33ff33;
+  --shadow-search: 0 10px 30px rgba(0, 255, 0, 0.2);
+  --grid-line: rgba(0, 255, 0, 0.04);
+}
+
+/* ==========================================================================
+   GLOBAL STYLE LAYOUTS
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+body, html, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.app-container {
+  min-height: 100vh;
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  background-image: 
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 90px;
+}
+
+header {
+  height: 70px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-panel);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  position: relative;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.header-icon {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.header-icon:hover, .header-icon.active-icon {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+}
+
+/* MAIN CONTENT LAYOUT */
+.main-layout {
+  display: flex;
+  flex: 1;
+  padding: 24px;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.sidebar {
+  width: 360px;
+  flex-shrink: 0;
+}
+
+.content-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.panel-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.input-field-wrapper {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.input-field-wrapper input, .input-field-wrapper textarea {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--input-text);
+  width: 100%;
+  font-size: 14px;
+}
+
+.input-field-wrapper textarea {
+  height: 120px;
+  resize: none;
+}
+
+.btn-save-glow {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--btn-save);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.btn-save-glow:hover {
+  background: var(--btn-save-hover);
+}
+
+/* FILTER PILLS */
+.filter-tabs-container {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.filter-pills-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.pill-filter-btn {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.pill-filter-btn.active {
+  background: var(--btn-save);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* NOTES CARDS */
+.single-note-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.premium-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.card-header-row h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.card-actions-inline {
+  display: flex;
+  gap: 4px;
+}
+
+.btn-action-pill {
+  border: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-edit-pill { background-color: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+.btn-delete-pill { background-color: rgba(239, 68, 68, 0.2); color: #ef4444; }
+
+.card-body-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-main);
+  opacity: 0.9;
+  margin-bottom: 16px;
+  word-break: break-word;
+}
+
+.metadata-box {
+  border-top: 1px dashed var(--border-color);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.metadata-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.meta-label { color: var(--text-muted); }
+.meta-tag-badge {
+  background-color: var(--input-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--accent-secondary);
+}
+
+/* DROPDOWN & OVERLAYS CENTERS */
+.dropdown-overlay-panel {
+  position: absolute;
+  top: 76px;
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 20px;
+  width: 290px;
+  z-index: 1000;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.settings-pos { right: 70px; }
+.profile-pos { right: 24px; }
+
+.dropdown-overlay-panel h4 {
+  margin: 0 0 10px 0;
+}
+
+.panel-divider {
+  border: none;
+  border-top: 1px solid var(--border-color);
+  margin: 10px 0 14px 0;
+}
+
+.dropdown-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+.dropdown-input {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--input-text);
+  padding: 8px 12px;
+  border-radius: 6px;
+  width: 100%;
+  outline: none;
+}
+
+.btn-dropdown-primary {
+  background: var(--btn-save);
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-dropdown-logout {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.theme-grid-selector {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.theme-btn-opt {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.theme-btn-opt.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.preference-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.utility-btn-action {
+  width: 100%;
+  text-align: left;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.utility-btn-action.util-danger {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* SEARCH BAR BOTTOM PANEL FIXED */
+.bottom-search-bar {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 99px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-search);
+}
+
+.bottom-search-bar input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  flex: 1;
+  font-size: 13px;
+}
+
+.bottom-filter-select {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 20px;
+  padding: 4px 10px;
+  outline: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* PROFILE ACC CONTENT BLOCKS */
+.stat-profile-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.stat-box-item {
+  flex: 1;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.stat-number {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent-secondary);
+}
+
+.stat-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.big-avatar-placeholder {
+  width: 44px;
+  height: 44px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: #666;
+  border-top: 1px solid #333;
+  margin-top: auto; /* Ini kunci utamanya agar footer selalu menempel di bawah */
+  width: 100%;
+}
